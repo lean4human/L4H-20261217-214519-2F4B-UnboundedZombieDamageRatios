@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Three leaves give a claw. A star with more leaves than the available distinct neighbors is automatically absent. The carrier allows order one, which the positivity condition rules out as a witness.",
+      "clause": "finite-connected-induced-star-free-graphs",
+      "conclusion": "The Lean domain represents exactly the required finite nonempty simple connected graph class up to relabeling, with positivity imposed in the same witness conjunction.",
+      "definitions": "SimpleGraph supplies symmetry and looplessness. The leaf embedding gives distinct vertices, their adjacency to the center makes them different from it, and their pairwise nonadjacency supplies the induced condition.",
+      "dependencies": "Mathlib supplies Fin, embeddings, SimpleGraph and connectedness. Relabeling by a bijection preserves adjacency, graph distances, legal histories and damage cardinalities.",
+      "hypotheses": "Section 2 supplies finiteness and simplicity. The source definition of the supremum requires connectedness and exclusion of the induced star of the specified size.",
+      "nonvacuity": "Chen's two cliques linked by two apices and Trureturing's cycle with an added clique give connected claw-free graphs of arbitrarily large order.",
+      "quantifiers": "After the star size and threshold are fixed, the target existentially quantifies a natural predecessor of the order, a graph on its successor-sized carrier, and a connectedness proof.",
+      "scope_and_credit": "The graph conventions are Davila's Section 2, page 4. Induced-star exclusion is in the definition before Problem 23, page 13. Both localizations specify induced stars.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first round has an empty prior history. Equal consecutive positions can record passes. Terminal play has no later turn.",
+      "clause": "turn-order-and-information",
+      "conclusion": "Play has the pursuer act first in each round and invokes the evader strategy only after the pursuer turn survives the capture check.",
+      "definitions": "The initial position is formed from the two starts in that order. The reverse list of previous round starts and the current position record both moves in all completed rounds. The evader's turn also receives the just-chosen pursuer destination.",
+      "dependencies": "Position, CopStrategy, RobberStrategy, History and play implement the order of play on the frozen legal-move predicates.",
+      "hypotheses": "Each game has one pursuer and one evader, with perfect information. The turn functions return legal moves and can depend on earlier rounds.",
+      "nonvacuity": "Every vertex offers an evader pass, and the total pursuer rules make legal turn functions on every history available.",
+      "quantifiers": "A pursuer strategy chooses a fixed start and a legal response to each history and current position. An evader strategy sees the pursuer start and observes the current pursuer destination before its own turn.",
+      "scope_and_credit": "Davila's Section 2 puts the cop start first and gives deterministic Zombies and Survivors the same order. Both localizations spell out the available history.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At distance one the zombie's next move captures. At coincidence an ordinary cop may pass to capture. A minimizing cop can choose capture there, since terminating play preserves all existing damage and can only prevent further damage. This also explains why Chen's distinct-start convention has the same optimal values on his witnesses.",
+      "clause": "legal-moves-and-capture",
+      "conclusion": "The separate pursuer rules implement Davila's ordinary and geodesic moves with a shared evader rule and capture timing.",
+      "definitions": "Move tests equality or adjacency. The ordinary rule uses Move, and the zombie rule requires adjacency and a distance decrease of one at distinct positions. The coincident zombie branch forces the capture action. Play ends before the evader acts when the pursuer destination is the evader's current vertex.",
+      "dependencies": "The frozen totality proof uses a shortest walk, distance bounds, triangle inequality and the distance-one adjacency characterization.",
+      "hypotheses": "Connectedness provides a shortest walk for distinct positions and ensures a legal zombie step. A zombie with multiple shortest first steps can choose any of them.",
+      "nonvacuity": "A nonneighbor start and a pass can force a scored departure. The stricter geodesic rule can force the zombie to give up the position from which an ordinary cop can wait and guard.",
+      "quantifiers": "The pursuer rule gives legal destinations for every pair of current positions, and the evader may stay or traverse any incident edge.",
+      "scope_and_credit": "Davila's Section 2 gives ordinary passing, capture after the pursuer's move, and Definition 1's forced distance decrease. Both languages give the same distance equation and order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "First-turn capture gives no damage. A pass after survival scores its departure vertex. Repeated passes yield at most one distinct score at that vertex. The capturing turn adds no new vertex.",
+      "clause": "distinct-departure-damage",
+      "conclusion": "The score is the number of distinct vertices damaged over the whole play, with passes and all completed rounds of infinite plays included.",
+      "definitions": "A live successor is produced after a noncapturing pursuer turn and a legal evader move. The scored vertex is the evader's current vertex before this move. Finset cardinality counts it once.",
+      "dependencies": "The scoring filter uses the two consecutive values of play and takes its cardinality as a finite set.",
+      "hypotheses": "The carrier is finite. The same scoring function takes either legal pursuer rule and one legal evader strategy.",
+      "nonvacuity": "The pinned cyclic survivor can keep moving around the cycle at distance two, scoring every vertex even though the play continues indefinitely.",
+      "quantifiers": "For each vertex, the filter asks whether there exists a natural round index with a live current state and a live successor state whose round began at that evader vertex.",
+      "scope_and_credit": "Davila's Section 2 and Definition 1 use the departure rule in both games. The English and Chinese assumptions explicitly include infinite play.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A universal vertex permits first-turn capture for either pursuer, so both values are zero there. An evader can force one scored departure against any start on a graph without a universal vertex by starting at a distinct nonneighbor and passing.",
+      "clause": "optimal-damage-and-positive-denominator",
+      "conclusion": "The target preserves the damage numbers and requires a positive denominator, so multiplication by the denominator preserves the strict ratio comparison even when the threshold is zero.",
+      "definitions": "The ordinary and zombie damage numbers are the same least-bound construction applied to their respective legal rules. Nonemptiness and total legal moves supply a strategy, and the graph order bounds every possible score.",
+      "dependencies": "CanBound, canBound_card and Nat.find give the finite minimization. For each pursuer strategy the realized scores form a nonempty subset of the finite range from zero to the order, so a maximal score exists.",
+      "hypotheses": "Davila's optimization minimizes and maximizes the same payoff. The supremum in Problem 23 includes only positive ordinary damage.",
+      "nonvacuity": "Chen proves ordinary damage exactly one. The pinned cyclic construction gives a safe start two cycle steps away, and a stationary cop can confine scored vertices to one block of at most three vertices.",
+      "quantifiers": "CanBound uses one pursuer strategy that works against every evader strategy. Nat.find chooses the least natural bound. The target requires strict positivity of ordinary damage for each witness.",
+      "scope_and_credit": "Davila defines the optimal payoffs in Section 2 and the positive-denominator domain before Problem 23. Chen's Theorem 8 and Trureturing's result both give positive ordinary damage.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "B may be zero, and r may be three. At larger r any claw-free witness still qualifies. Arbitrarily large real bounds are covered by choosing larger natural bounds.",
+      "clause": "unbounded-ratios-for-every-star-size",
+      "conclusion": "Every extended-real supremum is positive infinity. The finiteness premise of the original request to compute finite values or asymptotic growth fails for every eligible star size.",
+      "definitions": "Over positive ordinary damage, B times ordinary damage strictly below zombie damage is equivalent to the real ratio strictly exceeding B. Natural bounds are cofinal in the reals. Taking the center and three leaves of an induced star gives an induced claw.",
+      "dependencies": "Chen's Theorem 8 gives positive ordinary damage and arbitrarily large zombie damage. The pinned Lean result gives the strict product inequality directly. Induced-star restriction transfers either family to all eligible r.",
+      "hypotheses": "Each witness has the stated finite connected simple domain, induced-star exclusion and a positive denominator. The proof constructions are claw-free.",
+      "nonvacuity": "For Chen use m equal to the larger of two and B. For Trureturing the natural threshold B is the parameter, and three times B is strictly less than five times B plus ten.",
+      "quantifiers": "The target binds every natural r with 3 ≤ r, then every natural B, before choosing the graph. This also covers every integer r at or above three.",
+      "scope_and_credit": "Davila posed Problem 23. Chen answers all r in Section 5 as the written-proof reference, and Trureturing supplies an alternative family as the prior-solution reference. Entry 4682 settles the fixed-factor conjecture. Entry 482E addresses chordal graphs and connected domination.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7c2eaa4ea83d3aadf341874835c01f7c2dbe8cfd11703cee9c4e557f2b4ad810",
+  "repository": "lean4human/L4H-20261217-214519-2F4B-UnboundedZombieDamageRatios",
+  "reviewer_operation": "site-review-LfVqA_g47NhoG-9ejEqFn3r7C8pVtt9QHAwcwXpsGAg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Davila's arXiv version one identifies the graph conventions and original games in Section 2, page 4, and the positive-denominator supremum and conditional Problem 23 in Section 7, page 13. The nesting observation follows by retaining fewer leaves of an induced star. The complete bipartite lower bound preceding the question is motivation for the finite-growth alternative. The answer in the target is stronger than a failure of general finiteness, since the same claw-free witnesses show that every eligible supremum is infinite. The bilingual statements, assumptions, source and title agree with the publication request. The English fields match the frozen manuscript and preview exactly. The two languages preserve all seventeen statement formulas and eight assumption formulas byte for byte with presentation order adapted to each language. This includes the two displayed formulas, the star and threshold conditions, positive infinity, the limit, and the distance reduction equation. The frozen manuscript and target match their pinned GitHub files byte for byte, the embedded Lean statement matches the frozen target, and its SHA-256 equals the review-context digest. The supplied Davila text matches the pinned arXiv PDF extraction, and the Problem 23 HTML anchor resolves. DataCite confirms Gerald Chen's name, exact English title and year for DOI 10.5281/zenodo.25218172. Zenodo returned HTTP 403 for direct access, so the proof locators were checked in the supplied Chen PDF and text. Section 4, Theorem 8, pages 4–5 gives ordinary damage one and zombie damage at least m plus one on the two-clique family. Section 5, page 5 explicitly deduces the result for every r at least three. The written-proof role and its Chinese localization match these locators. The prior-solution reference points to D5.S3.Combinatorics.Graph.CopsAndRobbers.DavilaUnboundedDamage.result, lines 395–408, at commit fba630c926147ef1a171c432ed4aca5021bd7cf7. The supplied file and its two game-related dependencies match that commit byte for byte. The imported game definitions match the frozen ones after accounting for namespace qualification and layout. The theorem gives connected claw-free cyclic witnesses with order five times the threshold plus ten, positive ordinary damage at most three, and zombie damage equal to the order. Its proof uses a stationary cop to confine scores and a unique geodesic midpoint to force the zombie to follow a spanning cyclic walk. Both localizations preserve the proof roles and these bounds. The 4682 and 482E citations identify the separate Conjectures 22 and 21. The Lean comparison was performed by source inspection.",
+  "source_digest": "d10128846c66a938a7580bd8402fa807eddb2038982b3fcf3169f7646a5c1297",
+  "target_id": "proposition"
+}
