@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "4e94c8d1ce66f01d9f20eb19294021b0d686d2ad8beabe02aa6b5f80de5bd989",
-      "source": {
-        "revision": "0018ca74ba90845db65a116d2d624e6bc9f66ee9",
-        "path": "README.md",
-        "sha256": "d10128846c66a938a7580bd8402fa807eddb2038982b3fcf3169f7646a5c1297",
-        "authors": [
-          "Randy Davila"
-        ],
-        "locator": "arXiv:2607.16382v1, §7, Problem 23, p. 13",
-        "prior_credit": "Randy Davila posed Problem 23. Gerald Chen answered it in writing in Theorem 8 and Section 5 of his preprint (doi:10.5281/zenodo.25218172), using two disjoint cliques and two nonadjacent vertices joined to both cliques. Trureturing’s Lean theorem D5.S3.Combinatorics.Graph.CopsAndRobbers.DavilaUnboundedDamage.result at commit fba630c926147ef1a171c432ed4aca5021bd7cf7 uses a cyclic family with a clique on the vertices congruent to zero or four modulo five. It supplies a claw-free witness for every natural multiplier, with order five times the multiplier plus ten, full zombie damage and ordinary damage between one and three. Restricting any larger induced star to three leaves turns the same witnesses into an answer for every required star size."
-      },
       "reading": {
         "en": {
           "statement": "For each integer $r\\ge 3$, let $\\mathcal G_r$ be the class of finite connected simple graphs with no induced $K_{1,r}$ and with positive ordinary damage number. Define\n$$\nc_r=\\sup_{G\\in\\mathcal G_r}\\frac{\\operatorname{zdmg}(G)}{\\operatorname{dmg}(G)}.\n$$\nDavila’s Problem 23 asks whether $c_r$ is finite for every $r\\ge 3$. If so, it asks to determine $c_r$, or at least its asymptotic growth as $r\\to\\infty$.\n\nTaking the supremum in the extended reals, the answer is $c_r=+\\infty$ for every $r\\ge 3$, so the finiteness condition for the value or growth question fails. Equivalently, for every integer $r\\ge 3$ and every natural number $B$, there is a graph $G\\in\\mathcal G_r$ such that\n$$\nB\\,\\operatorname{dmg}(G)<\\operatorname{zdmg}(G).\n$$\nPositivity makes this equivalent to the ratio exceeding $B$, and every real threshold lies below a natural number. An induced $K_{1,r}$ contains an induced claw on its center and any three leaves, so the same claw-free witnesses work for every $r\\ge 3$.",
@@ -35,7 +23,43 @@
           "title": "达维拉问题 23 中的无界僵尸损伤比",
           "value": "这一 Lean 目标涵盖每个至少有三个叶子的星图和每个自然数阈值，并在达维拉的原始规则下要求普通损伤数为正。Gerald Chen 的书面证明使用两个团和两个额外顶点。所引 Lean 定理采用另一族基于圈的图，得到最大可能的僵尸损伤数。Lean4Human 4682 的反例推翻猜想 22 的四倍上界。482E 对应弦图上的猜想 21。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "At three leaves the star condition is claw-freeness. At greater sizes the same claw-free witnesses work by retaining three leaves. A star whose leaves outnumber the available neighbors cannot occur. Singleton graphs and other graphs with a universal vertex have zero ordinary damage and are ineligible as witnesses. The zero threshold is included.",
+        "correspondence": {
+          "conclusion": "For every permitted star size, the zombie-to-ordinary damage ratio exceeds every natural bound somewhere in the graph class. Every real bound lies below a natural one, so all the suprema are positive infinity. The finite-value and asymptotic-growth requests were conditional on finiteness.",
+          "correspondence": "The outer binders allow a separate graph for each star size and bound. Fin of a successor represents any finite nonempty vertex set up to relabeling. An injective leaf map into the vertex set expresses the induced-star test. Positivity allows division in the real ratios and makes their strict comparison equivalent to the frozen natural-number product inequality.",
+          "definitions": "Both games count distinct departure vertices from rounds in which the evader survives and completes a move or pass. Both permit history-dependent strategies. The ordinary cop may pass or move along an edge. At distinct positions the zombie must take an edge that reduces the distance to the survivor by one. A shortest walk supplies a legal move in a connected graph.",
+          "hypotheses": "For each integer star size at least three and each natural bound, the witness is finite, nonempty, connected and simple, has no induced star of the given size, and has positive ordinary damage.",
+          "reviewer": "site-review-LfVqA_g47NhoG-9ejEqFn3r7C8pVtt9QHAwcwXpsGAg",
+          "scope": "This reviews 2F4B revision 1 and its English and Simplified Chinese entries. Problem 23 asks about arbitrary bounds and every star size at least three. Entry 4682 covers Conjecture 22's fixed factor four for claw-free graphs. Entry 482E covers Conjecture 21's chordal equality, connected domination bound, and sharpness.",
+          "source_statement": "Randy Davila, The Zombie Damage Number of a Graph, arXiv:2607.16382v1, 17 July 2026, Section 7, Problem 23, page 13, including the preceding definition of the supremum. Section 2, page 4, sets the graph and ordinary damage conventions and gives the zombie game in Definition 1. https://arxiv.org/html/2607.16382v1#Thmtheorem23"
+        },
+        "dependencies": "The target imports Mathlib and defines its own game, including the legal moves, play, score and minimum bound. Davila supplies the question and rules. Gerald Chen's Theorem 8 and Section 5 supply the cited written proof. Trureturing's D5.S3.Combinatorics.Graph.CopsAndRobbers.DavilaUnboundedDamage.result at commit fba630c926147ef1a171c432ed4aca5021bd7cf7 supplies the cited prior Lean solution for claw-free witnesses. The all-star-size conclusion follows by restricting the leaves of a hypothetical induced star. https://doi.org/10.5281/zenodo.25218172 https://github.com/the-omega-institute/trureturing/blob/fba630c926147ef1a171c432ed4aca5021bd7cf7/D5/S3/Combinatorics/Graph/CopsAndRobbers/DavilaUnboundedDamage.lean#L395-L408",
+        "domains": "Natural star sizes at least three, all natural thresholds including zero, and finite nonempty connected simple graphs up to relabeling. The graph order may depend on the threshold. The ratio includes graphs with positive ordinary damage.",
+        "evidence": {
+          "audit_sha256": "2d0678c905393a7fa1f771fbbba473b53ac20176feb10989d8dbd2b3a0a90bbe",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7c2eaa4ea83d3aadf341874835c01f7c2dbe8cfd11703cee9c4e557f2b4ad810"
+        },
+        "nonvacuity": "For bound B, Chen's family with parameter max(2, B) has ordinary damage one and zombie damage at least max(2, B) plus one. The pinned cyclic graph has order five times B plus ten, zombie damage equal to its order, and ordinary damage between one and three. Both constructions give witnesses for every permitted star size.",
+        "preparer": "site-publication-0018ca74ba90845db65a116d2d624e6bc9f66ee9",
+        "reviewer": "site-review-LfVqA_g47NhoG-9ejEqFn3r7C8pVtt9QHAwcwXpsGAg",
+        "source_sha256": "d10128846c66a938a7580bd8402fa807eddb2038982b3fcf3169f7646a5c1297",
+        "target_digest": "4e94c8d1ce66f01d9f20eb19294021b0d686d2ad8beabe02aa6b5f80de5bd989"
+      },
+      "source": {
+        "authors": [
+          "Randy Davila"
+        ],
+        "locator": "arXiv:2607.16382v1, §7, Problem 23, p. 13",
+        "path": "README.md",
+        "prior_credit": "Randy Davila posed Problem 23. Gerald Chen answered it in writing in Theorem 8 and Section 5 of his preprint (doi:10.5281/zenodo.25218172), using two disjoint cliques and two nonadjacent vertices joined to both cliques. Trureturing’s Lean theorem D5.S3.Combinatorics.Graph.CopsAndRobbers.DavilaUnboundedDamage.result at commit fba630c926147ef1a171c432ed4aca5021bd7cf7 uses a cyclic family with a clique on the vertices congruent to zero or four modulo five. It supplies a claw-free witness for every natural multiplier, with order five times the multiplier plus ten, full zombie damage and ordinary damage between one and three. Restricting any larger induced star to three leaves turns the same witnesses into an answer for every required star size.",
+        "revision": "0018ca74ba90845db65a116d2d624e6bc9f66ee9",
+        "sha256": "d10128846c66a938a7580bd8402fa807eddb2038982b3fcf3169f7646a5c1297"
+      },
+      "state": "ready",
+      "target_digest": "4e94c8d1ce66f01d9f20eb19294021b0d686d2ad8beabe02aa6b5f80de5bd989"
     }
   }
 }
