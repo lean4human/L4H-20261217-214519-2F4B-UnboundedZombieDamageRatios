@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261217-214519-2F4B-UnboundedZombieDamageRatios",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "4e94c8d1ce66f01d9f20eb19294021b0d686d2ad8beabe02aa6b5f80de5bd989",
+      "source": {
+        "revision": "0018ca74ba90845db65a116d2d624e6bc9f66ee9",
+        "path": "README.md",
+        "sha256": "d10128846c66a938a7580bd8402fa807eddb2038982b3fcf3169f7646a5c1297",
+        "authors": [
+          "Randy Davila"
+        ],
+        "locator": "arXiv:2607.16382v1, §7, Problem 23, p. 13",
+        "prior_credit": "Randy Davila posed Problem 23. Gerald Chen answered it in writing in Theorem 8 and Section 5 of his preprint (doi:10.5281/zenodo.25218172), using two disjoint cliques and two nonadjacent vertices joined to both cliques. Trureturing’s Lean theorem D5.S3.Combinatorics.Graph.CopsAndRobbers.DavilaUnboundedDamage.result at commit fba630c926147ef1a171c432ed4aca5021bd7cf7 uses a cyclic family with a clique on the vertices congruent to zero or four modulo five. It supplies a claw-free witness for every natural multiplier, with order five times the multiplier plus ten, full zombie damage and ordinary damage between one and three. Restricting any larger induced star to three leaves turns the same witnesses into an answer for every required star size."
+      },
+      "reading": {
+        "en": {
+          "statement": "For each integer $r\\ge 3$, let $\\mathcal G_r$ be the class of finite connected simple graphs with no induced $K_{1,r}$ and with positive ordinary damage number. Define\n$$\nc_r=\\sup_{G\\in\\mathcal G_r}\\frac{\\operatorname{zdmg}(G)}{\\operatorname{dmg}(G)}.\n$$\nDavila’s Problem 23 asks whether $c_r$ is finite for every $r\\ge 3$. If so, it asks to determine $c_r$, or at least its asymptotic growth as $r\\to\\infty$.\n\nTaking the supremum in the extended reals, the answer is $c_r=+\\infty$ for every $r\\ge 3$, so the finiteness condition for the value or growth question fails. Equivalently, for every integer $r\\ge 3$ and every natural number $B$, there is a graph $G\\in\\mathcal G_r$ such that\n$$\nB\\,\\operatorname{dmg}(G)<\\operatorname{zdmg}(G).\n$$\nPositivity makes this equivalent to the ratio exceeding $B$, and every real threshold lies below a natural number. An induced $K_{1,r}$ contains an induced claw on its center and any three leaves, so the same claw-free witnesses work for every $r\\ge 3$.",
+          "title": "Davila’s Problem 23 on unbounded zombie damage ratios",
+          "value": "The Lean target captures the answer for every star size of at least three and every natural threshold, with a positive denominator under Davila’s original game rules. Chen’s written proof uses two cliques and two apices. The pinned Lean theorem gives an alternative cyclic construction with full zombie damage. The counterexample in Lean4Human 4682 settles the specific factor four in Conjecture 22. Entry 482E concerns Conjecture 21 on chordal graphs."
+        },
+        "zh": {
+          "statement": "对于每个整数 $r\\ge 3$，令 $\\mathcal G_r$ 为不含诱导子图 $K_{1,r}$ 且普通损伤数为正的有限连通简单图所成的类。定义\n$$\nc_r=\\sup_{G\\in\\mathcal G_r}\\frac{\\operatorname{zdmg}(G)}{\\operatorname{dmg}(G)}.\n$$\n达维拉的问题 23 问是否对每个 $r\\ge 3$ 都有 $c_r$ 有限。若都有限，则要求确定 $c_r$，或至少确定它在 $r\\to\\infty$ 时的渐近增长。\n\n在扩展实数中取上确界时，每个 $r\\ge 3$ 都有 $c_r=+\\infty$，因此求有限值或其增长速度的前提不成立。等价地，对每个整数 $r\\ge 3$ 和每个自然数 $B$，都存在图 $G\\in\\mathcal G_r$ 使得\n$$\nB\\,\\operatorname{dmg}(G)<\\operatorname{zdmg}(G).\n$$\n由于普通损伤数为正，这等价于比值大于 $B$，而每个实数阈值都小于某个自然数。取诱导星图 $K_{1,r}$ 的中心和任意三个叶子便得到一个诱导爪图，所以同一族无爪图适用于每个 $r\\ge 3$。",
+          "title": "达维拉问题 23 中的无界僵尸损伤比",
+          "value": "这一 Lean 目标涵盖每个至少有三个叶子的星图和每个自然数阈值，并在达维拉的原始规则下要求普通损伤数为正。Gerald Chen 的书面证明使用两个团和两个额外顶点。所引 Lean 定理采用另一族基于圈的图，得到最大可能的僵尸损伤数。Lean4Human 4682 的反例推翻猜想 22 的四倍上界。482E 对应弦图上的猜想 21。"
+        }
+      }
+    }
+  }
 }
